@@ -28,7 +28,7 @@
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     environment.systemPackages = with pkgs; [
-      vlc
+      vlc mpv mpvScripts.uosc
       #celluloid
       showtime
       hypnotix
