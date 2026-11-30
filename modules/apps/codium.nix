@@ -39,6 +39,7 @@
       #ydata-profiling
       flashtext
       pypdf pymupdf
+      pyyaml
       # chainladder
       # hdbscan            # cf. note plus bas
       # scikit-learn-extra # cf. note plus bas
