@@ -61,6 +61,7 @@
     hardware.iphone.enable = true;
 
     misc = {
+      av1.enable = true;
       libvirt.enable = true;
       pci-passthrough.enable = true;
       sshfs.enable = true;
