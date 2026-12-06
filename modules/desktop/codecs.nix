@@ -32,7 +32,7 @@
       mesa driversi686Linux.mesa
     ] ++
 
-    [(pkgs.ffmpeg-full.override {
+    lib.mkForce [(pkgs.ffmpeg-full.override {
       withUnfree = true;
     })];
 
