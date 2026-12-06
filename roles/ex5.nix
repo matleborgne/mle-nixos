@@ -57,7 +57,7 @@
 
     desktop.gnome.mleborgne.enable = true;
 
-    flatpak.kdenlive.enable = true;
+    flatpaks.kdenlive.enable = true;
 
     hardware.iphone.enable = true;
 
