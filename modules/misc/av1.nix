@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgsUnstable, ... }:
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # MISC
@@ -27,7 +27,7 @@
     # Misc configuration
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    environment.systemPackages = with pkgs; [
+    environment.systemPackages = with pkgsUnstable; [
       ab-av1
       svt-av1                # SvtAv1EncApp, pour av1an et les tests
       (av1an.override { withSvtav1 = true; withVmaf = true; })  # attention : withSvtav1 est à false par défaut
