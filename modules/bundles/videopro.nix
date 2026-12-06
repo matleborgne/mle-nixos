@@ -30,7 +30,6 @@
     environment.systemPackages = with pkgsUnstable; [
 
       #blender
-      #kdePackages.kdenlive # flatpak is better here for inter-system (non-nixos) compatibilities
 
       mediainfo-gui
       mediainfo
