@@ -30,7 +30,6 @@
     environment.systemPackages = with pkgsUnstable; [
 
       #blender
-      handbrake
       #kdePackages.kdenlive # flatpak is better here for inter-system (non-nixos) compatibilities
 
       mediainfo-gui
@@ -39,8 +38,6 @@
 
       #losslesscut-bin
       obs-studio
-
-      ab-av1
     ];
 
   };
