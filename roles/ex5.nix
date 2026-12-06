@@ -33,7 +33,6 @@
       ddcutil.enable = true;
       firefox.enable = true;
       jellyfin.enable = true;
-      #kdenlive.enable = true;
       logitech.enable = true;
       thunderbird.enable = true;      
       video-downloader.enable = true; 
@@ -57,6 +56,8 @@
     };
 
     desktop.gnome.mleborgne.enable = true;
+
+    flatpak.kdenlive.enable = true;
 
     hardware.iphone.enable = true;
 
