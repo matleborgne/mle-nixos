@@ -36,6 +36,9 @@
       discord
     ];
 
+  programs.coolercontrol.enable = true;
+  hardware.fancontrol.enable = false;
+
   };
 
 }
