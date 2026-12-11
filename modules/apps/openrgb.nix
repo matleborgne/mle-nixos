@@ -40,7 +40,7 @@
 
     services.hardware.openrgb = { 
       enable = true; 
-      package = pkgsUnstable.openrgb;
+      package = pkgs.openrgb_git;
       motherboard = "amd"; 
     };
 
