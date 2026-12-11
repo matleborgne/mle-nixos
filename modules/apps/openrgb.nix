@@ -1,4 +1,4 @@
-{ lib, config, pkgsUnstable, ... }:
+{ lib, config, pkgs, pkgsUnstable, ... }:
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # APPS
@@ -40,7 +40,7 @@
 
     services.hardware.openrgb = { 
       enable = true; 
-      package = openrgb_git;
+      package = pkgs.openrgb_git;
       motherboard = "amd"; 
     };
 
