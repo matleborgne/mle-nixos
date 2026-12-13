@@ -31,6 +31,12 @@
       ab-av1
       svt-av1                # SvtAv1EncApp, pour av1an et les tests
       (av1an.override { withSvtav1 = true; withVmaf = true; })  # attention : withSvtav1 est à false par défaut
+
+      # Wrapper qui permet de lancer "enc ab-av1 ..." qui limite l'utilisation CPU
+      # pour un usage fluide desktop pendant l'encodage
+      (writeShellScriptBin "enc" ''
+        exec ${util-linux}/bin/taskset -c 0-13,16-29 ${coreutils}/bin/nice -n 19 "$@"
+      '')
     ];
 
   };  
