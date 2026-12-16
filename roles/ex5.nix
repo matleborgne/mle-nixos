@@ -38,7 +38,6 @@
       video-downloader.enable = true; 
       podman.enable = true;
       openrgb.enable = true;
-      undervolting.enable = true;
     };
 
     bundles = {
@@ -63,6 +62,8 @@
 
     misc = {
       av1.enable = true;
+      amdcpu-undervolt.enable = true;
+      amdgpu-undervolt.enable = true;
       libvirt.enable = true;
       pci-passthrough.enable = true;
       sshfs.enable = true;
