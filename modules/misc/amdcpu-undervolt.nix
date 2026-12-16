@@ -26,7 +26,7 @@
     # Misc configuration
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    boot.kernelPackages = lib.mkForce pkgs.linuxPackages_zen.extend (kfinal: kprev: {
+    boot.kernelPackages = (lib.mkForce pkgs.linuxPackages_zen.extend) (kfinal: kprev: {
       ryzen-smu = kprev.ryzen-smu.overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''
           sed -i 's|#include "smu.h"|#include <asm/cpuid/api.h>\n#include "smu.h"|' smu.c
