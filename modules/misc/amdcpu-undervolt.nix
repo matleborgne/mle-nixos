@@ -26,14 +26,14 @@
     # Misc configuration
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    boot.kernelPackages = (lib.mkForce pkgs.linuxPackages_zen.extend) (kfinal: kprev: {
+    boot.kernelPackages = (lib.mkForce pkgs.linuxPackages_zen.extend (kfinal: kprev: {
       ryzen-smu = kprev.ryzen-smu.overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''
           sed -i 's|#include "smu.h"|#include <asm/cpuid/api.h>\n#include "smu.h"|' smu.c
           grep -q 'asm/cpuid/api.h' smu.c || { echo "patch cpuid non appliqué"; exit 1; }
         '';
       });
-    });
+    }));
     
     hardware.cpu.amd.ryzen-smu.enable = true;
     
