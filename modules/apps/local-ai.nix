@@ -10,13 +10,13 @@
 
 {
 
-  options.mle.apps.ollama.enable = lib.mkOption {
-    description = "Configure ollama app";
+  options.mle.apps.local-ai.enable = lib.mkOption {
+    description = "Configure local-ai app";
     type = lib.types.bool;
     default = false;
   };
 
-  config = lib.mkIf config.mle.apps.ollama.enable {
+  config = lib.mkIf config.mle.apps.local-ai.enable {
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Recursive activation of other mle.<modules>
