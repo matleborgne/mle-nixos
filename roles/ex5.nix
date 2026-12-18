@@ -38,6 +38,7 @@
       video-downloader.enable = true; 
       podman.enable = true;
       openrgb.enable = true;
+      local-ai.enable = true;
     };
 
     bundles = {
