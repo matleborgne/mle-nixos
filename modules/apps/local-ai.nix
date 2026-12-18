@@ -39,7 +39,7 @@
       enable = true;
       package = pkgs.llama-cpp-vulkan;
       port = 8081;  # évite le conflit avec Open WebUI sur 8080
-      model = "/ai/models/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf";
+      model = "/var/ai/models/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf";
       extraFlags = [
         "--n-cpu-moe" "30"   # experts des 30 premières couches en RAM
         "-c" "32768"         # taille du contexte
