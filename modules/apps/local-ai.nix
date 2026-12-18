@@ -1,4 +1,4 @@
-{ lib, config, pkgsUnstable, ... }:
+{ lib, config, pkgs, ... }:
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # APPS
@@ -37,7 +37,7 @@
     # Avancé : llama.cpp en Vulkan, pour les gros MoE comme Qwen3.8-Flash-Next
     services.llama-cpp = {
       enable = true;
-      package = pkgsUnstable.llama-cpp-vulkan;
+      package = pkgs.llama-cpp-vulkan;
       port = 8081;  # évite le conflit avec Open WebUI sur 8080
       model = "/srv/models/Qwen3.8-Flash-Next-UD-Q4_K_XL.gguf";
       extraFlags = [
