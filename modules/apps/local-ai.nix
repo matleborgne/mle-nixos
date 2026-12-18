@@ -28,23 +28,21 @@
     # Activation and customization of APP
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   
-    # Simple : Ollama en Vulkan, pour Gemma 4 et les modèles « prêts à l'emploi »
-    #services.ollama = {
-    #  enable = true;
-    #  package = pkgsUnstable.ollama-vulkan;
-    #};
-  
-    # Avancé : llama.cpp en Vulkan, pour les gros MoE comme Qwen3.8-Flash-Next
     services.llama-cpp = {
       enable = true;
       package = pkgs.llama-cpp-vulkan;
-      port = 8081;  # évite le conflit avec Open WebUI sur 8080
+      port = 8081;
       model = "/var/ai/models/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf";
       extraFlags = [
-        "--n-cpu-moe" "30"   # experts des 30 premières couches en RAM
-        "-c" "32768"         # taille du contexte
+        "--cpu-moe"   # experts des 30 premières couches en RAM
+        "-c" "8192"   # taille du contexte
         "--jinja"
       ];
+    };
+
+    systemd.services.llama-cpp = {
+      serviceConfig.CacheDirectory = "llama-cpp";
+      environment.XDG_CACHE_HOME = "/var/cache/llama-cpp";
     };
   
     services.open-webui.enable = true;  # interface sur http://localhost:8080
