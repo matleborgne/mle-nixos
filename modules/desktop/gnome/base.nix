@@ -103,6 +103,7 @@
       gnomeExtensions.launch-new-instance
       gnomeExtensions.open-bar
       gnomeExtensions.rounded-window-corners-reborn
+      gnomeExtensions.monitor-smart-saver
 
       # General use
       file-roller
