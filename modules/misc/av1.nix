@@ -37,9 +37,21 @@
     };
 
     environment.systemPackages = with pkgsUnstable; [
+
+      (writeShellApplication {
+        name = "encode-hdr";              # nom de la commande
+        runtimeInputs = [ ab-av1 jq util-linux coreutils gawk vapoursynth ];
+        text = builtins.replaceStrings
+          [ "@bestsource@" "@mvtools@" ]
+          [ "${vapoursynth-bestsource}/lib/vapoursynth/bestsource.so"
+            "${vapoursynth-mvtools}/lib/vapoursynth/libmvtools.so" ]
+          (builtins.readFile ./encode-hdr.sh);
+      })
+    
       ab-av1
       svt-av1                # SvtAv1EncApp, pour av1an et les tests
       (av1an.override { withSvtav1 = true; withVmaf = true; })  # attention : withSvtav1 est à false par défaut
+      vapoursynth vapoursynth-mvtools vapoursynth-bestsource
 
       # Wrapper qui permet de lancer "enc ab-av1 ..." qui limite l'utilisation CPU
       # pour un usage fluide desktop pendant l'encodage
