@@ -45,7 +45,7 @@
           [ "@bestsource@" "@mvtools@" ]
           [ "${vapoursynth-bestsource}/lib/vapoursynth/bestsource.so"
             "${vapoursynth-mvtools}/lib/vapoursynth/libmvtools.so" ]
-          (builtins.readFile ./encode-hdr.sh);
+          (builtins.readFile ../../secrets/scripts/encode-hdr.sh);
       })
     
       ab-av1
