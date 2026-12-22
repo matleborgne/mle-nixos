@@ -31,9 +31,6 @@
       vlc mpv mpvScripts.uosc
       #celluloid
       showtime
-      hypnotix
-
-      discord
     ];
 
   programs.coolercontrol.enable = true;
