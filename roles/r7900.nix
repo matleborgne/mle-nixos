@@ -32,10 +32,17 @@
       multimedia.enable = true;
       videopro.enable = true;
     };
-
-    desktop.gnome.mleborgne.enable = true;
+    
+    desktop.gnome = {
+      mleborgne.enable = true;
+      remote-login = {
+        enable = true;
+        openFirewall = true;   # LAN uniquement : ne pas rediriger 3389 sur la box
+      };
+    };
 
     misc = {
+      headless.enable = true;
       av1.enable = true;
       sshfs.enable = true;
     };
