@@ -35,6 +35,9 @@
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     environment.systemPackages = with pkgs; [
+      hypnotix
+      discord
+      
       goverlay mangohud
       bubblewrap
 
