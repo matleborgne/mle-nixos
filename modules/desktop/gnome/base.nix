@@ -78,7 +78,7 @@
   
       gnome-backgrounds gnome-weather
       gnome-music gnome-tour gnome-photos gnome-characters
-      gnome-maps gnome-clocks gnome-connections
+      gnome-maps gnome-clocks
       gnome-font-viewer gnome-software
       gnome-packagekit
     ];
