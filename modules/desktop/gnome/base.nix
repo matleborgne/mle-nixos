@@ -77,7 +77,7 @@
       evince gnome-console
   
       gnome-backgrounds gnome-weather
-      gnome-music gnome-tour gnome-photos gnome-characters
+      gnome-music gnome-tour gnome-characters
       gnome-maps gnome-clocks
       gnome-font-viewer gnome-software
       gnome-packagekit
