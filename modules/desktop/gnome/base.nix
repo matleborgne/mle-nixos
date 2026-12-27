@@ -81,6 +81,7 @@
       gnome-maps gnome-clocks
       gnome-font-viewer gnome-software
       gnome-packagekit
+      gnome-connections
     ];
 
 
