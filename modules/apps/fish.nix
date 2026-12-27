@@ -31,12 +31,7 @@
     users.defaultUserShell = pkgs.fish;
 
     environment.systemPackages = with pkgs; [
-      fish fishPlugins.fzf bat sops
-
-      (writeShellScriptBin "snano" ''
-        export EDITOR=${nano}/bin/nano
-        exec ${sops}/bin/sops "$@"
-      '')
+      fish fishPlugins.fzf bat
     ];
 
     programs.fish = {
