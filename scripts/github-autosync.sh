@@ -20,6 +20,6 @@ rsync -avzhx --delete ./scripts/ ../build/scripts/
 
 rsync -avzhx ./base.nix ../build/base.nix
 rsync -avzhx ./flake.nix ../build/flake.nix
-rsync -avzhx ./flake.lock ../build/flake.lock
+#rsync -avzhx ./flake.lock ../build/flake.lock
 
 cd "$current"/../../build
