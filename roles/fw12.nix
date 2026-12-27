@@ -36,7 +36,6 @@
     apps = {
       input-remapper.enable = true;
       firefox.enable = true;
-      librewolf.enable = true;
       thunderbird.enable = true;      
       video-downloader.enable = true; 
       podman.enable = true;
