@@ -38,6 +38,7 @@
         ns = "nix-shell";
         nsp = "nix-shell --run bash -p";
         ll = "ls -lah";
+        snano = "env EDITOR=nano nix shell nixpkgs#sops -c sops";
       };
 
     };
