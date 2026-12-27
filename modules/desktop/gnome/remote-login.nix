@@ -57,10 +57,6 @@
 
     services.gnome.gnome-remote-desktop.enable = true;
 
-    environment.systemPackages = with pkgsUnstable; [
-      gnome-connections
-    ];
-
     # NixOS installe l'unité mais ne la démarre pas au boot
     systemd.services.gnome-remote-desktop = {
       wantedBy = [ "graphical.target" ];
