@@ -52,4 +52,6 @@
     freefilesync
   ];
 
+  services.openssh.settings.PermitRootLogin = lib.mkForce "no";
+
 }
