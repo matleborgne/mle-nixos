@@ -122,6 +122,7 @@
 
     ] ++ [
       pkgsUnstable.gnomeExtensions.pop-shell
+      pkgsUnstable.gnome-connections
     ];
 
   };
