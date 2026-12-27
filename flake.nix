@@ -69,6 +69,7 @@
         nixosModules.default
         nixosModules.secrets
         home-manager.nixosModules.default
+        inputs.sops-nix.nixosModules.sops
         ./base.nix
 
         {
