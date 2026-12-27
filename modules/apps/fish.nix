@@ -43,6 +43,7 @@
         nsp = "nix-shell --run fish -p";
         cat = "bat -pP";
         ll = "ls -lah";
+        snano = "env EDITOR=nano nix shell nixpkgs#sops -c sops";
       };
       
     };
