@@ -38,7 +38,8 @@
       sparse dill patsy
       #ydata-profiling
       flashtext
-      pypdf pymupdf
+      pypdf
+      # pymupdf
       pyyaml
       # chainladder
       # hdbscan            # cf. note plus bas
