@@ -64,6 +64,8 @@ in
     };
   };
 
+  programs.ssh.extraConfig = "Include /run/secrets/ssh/config";
+
   users.groups = {
     udev.members = lib.mkDefault normalUsers;
     users.members = lib.mkDefault normalUsers;
