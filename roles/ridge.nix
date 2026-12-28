@@ -65,4 +65,11 @@
     extraGroups = [ "udev" "users" "video" "wheel" "input" "networkmanager" ];
   };
 
+
+  # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  # 4- Activation of reproductible secrets (through sops)
+  # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  
+  
 }
