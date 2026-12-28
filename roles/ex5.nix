@@ -102,4 +102,16 @@
   # Works better for example with a gsettings parameter to override (font size, etc.)
 
 
+  # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  # 4- Activation of reproductible secrets (through sops)
+  # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  mle.apps.sops-autoparse = {
+    enable = true;
+    files.mleborgne = {
+      file = ../sops/mleborgne.yaml;
+      owner = "mleborgne";
+    };
+  };
+
 }
