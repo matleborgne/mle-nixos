@@ -16,6 +16,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    prive = {
+      url = "path:./prive";
+      flake = false;
+    };
+
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -55,6 +60,13 @@
         config = nixpkgsConfig; 
       };
 
+      # ~~~~~~~~~~~~~~~~~~~~~~
+      # Private data
+      # ~~~~~~~~~~~~~~~~~~~~~~
+ 
+      sopsDir = "${inputs.prive}";
+      prive = builtins.fromJSON (builtins.readFile "${sopsDir}/prive.json");
+      
 
       # ~~~~~~~~~~~~~~~~~~~~~~
       # Modules
