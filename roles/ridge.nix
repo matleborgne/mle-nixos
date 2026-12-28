@@ -70,6 +70,7 @@
   # 4- Activation of reproductible secrets (through sops)
   # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+  mle.apps.sops-sync.enable = true;
   mle.apps.sops-autoparse = {
     enable = true;
     files.gamestation = {
