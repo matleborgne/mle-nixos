@@ -65,7 +65,16 @@
       # ~~~~~~~~~~~~~~~~~~~~~~
  
       sopsDir = "${inputs.prive}";
-      prive = builtins.fromJSON (builtins.readFile "${sopsDir}/prive.json");
+ 
+      # prive.json (machine) et prive-<nom>.json (inclus, ex : utilisateur)
+      prives = map (f: builtins.fromJSON (builtins.readFile "${sopsDir}/${f}"))
+        (builtins.filter (lib.hasSuffix ".json") (builtins.attrNames (builtins.readDir sopsDir)));
+ 
+      # Clés libres : prive.json est lu en dernier, la machine a donc priorité
+      # Clé "nixos" : fusion par NixOS, les listes s'additionnent
+      prive = lib.foldl' lib.recursiveUpdate { } prives // {
+        nixos = lib.mkMerge (map (p: p.nixos or { }) prives);
+      };
       
 
       # ~~~~~~~~~~~~~~~~~~~~~~
