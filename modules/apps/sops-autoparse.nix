@@ -46,6 +46,10 @@
   let
     cfg = config.mle.apps.sops-autoparse;
 
+    # Un fichier absent est ignoré, pour pouvoir évaluer le dépôt public seul
+    presents = lib.filterAttrs (_: f: builtins.pathExists f.file) cfg.files;
+    absents = lib.filterAttrs (_: f: !builtins.pathExists f.file) cfg.files;
+
     # Fichier sops -> liste des chemins, ex : [ "ssh/privkey" "ssh/config" ]
     # sops laisse les noms en clair : rien n'est déchiffré pendant le rebuild
     listeSecrets = fichier:
@@ -119,7 +123,11 @@
 
     sops.secrets = lib.mkMerge (lib.mapAttrsToList (_: f:
       lib.genAttrs (listeSecrets f.file) (declarer f)
-    ) cfg.files);
+    ) presents);
+
+    warnings = lib.mapAttrsToList (nom: f:
+      "sops-autoparse : ${toString f.file} introuvable, secrets de ${nom} ignorés"
+    ) absents;
 
   });
 }
