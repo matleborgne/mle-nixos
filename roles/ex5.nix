@@ -1,4 +1,4 @@
-{ config, lib, pkgs, self, ... }:
+{ config, lib, pkgs, self, prive, sopsDir ... }:
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # ROLES
@@ -109,9 +109,14 @@
   mle.apps.sops-autoparse = {
     enable = true;
     files.mleborgne = {
-      file = ../sops/mleborgne.yaml;
+      file = "${sopsDir}/mleborgne.yaml";
       owner = "mleborgne";
     };
+  };
+
+  mle.misc.polkit-units = {
+    enable = true;
+    users = prive.polkit or { };
   };
 
 }
