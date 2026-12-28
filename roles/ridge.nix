@@ -70,6 +70,12 @@
   # 4- Activation of reproductible secrets (through sops)
   # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-  
+  mle.apps.sops-autoparse = {
+    enable = true;
+    files.gamestation = {
+      file = ../sops/gamestation.yaml;
+      owner = "gamestation";
+    };
+  };
   
 }
