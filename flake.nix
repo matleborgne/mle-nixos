@@ -118,7 +118,7 @@
         value = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit inputs hostPlatform pkgsUnstable nixos-hardware self;
+            inherit inputs hostPlatform pkgsUnstable nixos-hardware self prive sopsDir;
           };
           modules = baseModules
             ++ [ ./roles/${r}.nix ]
