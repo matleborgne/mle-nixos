@@ -1,0 +1,13 @@
+# ----------------------------------------------------------
+linux:
+    username: <enter-here>
+    password: <enter-here>
+# ----------------------------------------------------------
+ssh:
+    port: <enter-here>
+    pubkey: <enter-here>
+    privkey: |
+        <enter-here>
+    config: |
+        <enter-here>
+# ----------------------------------------------------------
