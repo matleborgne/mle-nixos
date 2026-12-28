@@ -1,4 +1,4 @@
-{ config, lib, pkgs, self, prive, sopsDir ... }:
+{ config, lib, pkgs, self, prive, sopsDir, ... }:
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # ROLES
