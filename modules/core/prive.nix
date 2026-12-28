@@ -5,11 +5,18 @@
 # En vrai    : scripts/rebuild.sh le remplace par sops/prive-<role>.yaml déchiffré
 
 {
-  # Une config construite avec l'exemple ne doit jamais être installée
-  system.preSwitchChecks = lib.mkIf (prive.exemple or false) {
-    donneesPrivees = ''
-      echo "STOP : construit sans tes données privées, utilise scripts/rebuild.sh" >&2
-      exit 1
-    '';
-  };
+  config = lib.mkMerge [
+
+    # Tout ce qui est sous "nixos:" dans prive-<role>.yaml devient de la config
+    (prive.nixos or { })
+
+    # Une config construite avec l'exemple ne doit jamais être installée
+    (lib.mkIf (prive.exemple or false) {
+      system.preSwitchChecks.donneesPrivees = ''
+        echo "STOP : construit sans tes données privées, utilise scripts/rebuild.sh" >&2
+        exit 1
+      '';
+    })
+
+  ];
 }
