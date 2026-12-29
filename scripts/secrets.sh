@@ -3,7 +3,7 @@ set -euo pipefail
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Gère les fichiers chiffrés de sops/
-#   mle secrets [list|edit|keys|push|pull]
+#   mle secrets <list|edit|keys|push|pull>
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 source "$( dirname -- "${BASH_SOURCE[0]}" )/lib/prive.sh"
@@ -15,7 +15,7 @@ Gère les fichiers chiffrés de $sops
 Usage : mle secrets <action>
 
 Actions
-  list             Fichiers, et qui peut les ouvrir (par défaut)
+  list             Fichiers, et qui peut les ouvrir
   edit <fichier>   Déchiffre, ouvre l'éditeur, puis rechiffre
   keys [fichier]   Applique .sops.yaml après l'ajout ou le retrait d'une clé
   push [adresse]   Envoie vers la sauvegarde
@@ -60,19 +60,26 @@ nom_cle() {
 
 liste() {
   local nom f qui type cle
+  # Titres sans accent : printf les compterait en double
+  printf '%-24s %-10s %s\n' "FICHIER" "CONTENU" "PEUT L'OUVRIR"
   for nom in $(noms_fichiers); do
     f="$sops/$nom.yaml"
-    if ! chiffre "$f"; then
-      printf '  %-24s %s\n' "$nom" "! PAS CHIFFRÉ"
-      continue
-    fi
-    qui=""
-    while read -r cle; do qui+="$(nom_cle "$cle") "; done \
-      < <(sed -n 's/.*recipient: *//p' "$f" | tr -d '"')
     type="secrets"
-    case "$nom" in prive-*) type="données" ;; esac
-    printf '  %-24s %s   %s\n' "$nom" "$type" "$qui"
+    case "$nom" in prive-*) type="config" ;; esac
+    if chiffre "$f"; then
+      qui=""
+      while read -r cle; do qui+="${qui:+, }$(nom_cle "$cle")"; done \
+        < <(sed -n 's/.*recipient: *//p' "$f" | tr -d '"')
+    else
+      qui="! PAS CHIFFRÉ : tout le monde"
+    fi
+    printf '%-24s %-10s %s\n' "$nom" "$type" "$qui"
   done
+  cat <<EOF
+
+secrets : déposés dans /run/secrets, jamais dans /nix/store
+config  : lus par Nix au rebuild, finissent lisibles dans /nix/store
+EOF
 }
 
 edite() {
@@ -136,14 +143,15 @@ synchronise() {
   esac
 }
 
-action=${1:-list}
-[ $# -eq 0 ] || shift
+case "${1:-}" in ""|-h|--help|help) aide; exit 0 ;; esac
+
+action=$1
+shift
 case "$action" in
   list)            liste ;;
   edit)            edite "$@" ;;
   keys)            cles "$@" ;;
   push|pull)       synchronise "$action" "$@" ;;
   --fichiers)      noms_fichiers ;;
-  -h|--help|help)  aide ;;
   *)               aide >&2; exit 1 ;;
 esac
