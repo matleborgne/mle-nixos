@@ -1,4 +1,4 @@
-{ lib, config, pkgs, ... }:
+{ lib, config, pkgs, prive, ... }:
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # CONTAINERS
@@ -11,8 +11,6 @@
     type = lib.types.bool;
     default = false;
   };
-
-  imports = lib.optional (builtins.pathExists ../../../secrets/podman/freefilesync-tumble.nix) ../../../secrets/podman/freefilesync-tumble.nix;
 
   config = lib.mkIf config.mle.containers.podman.freefilesync-tumble.enable (
 
@@ -87,7 +85,7 @@
             "/run/user/${uid}/pulse:/run/user/${uid}/pulse:U"
             "/run/user/${uid}/dconf:/run/user/${uid}/dconf:U"
             "/run/user/${uid}/bus:/run/user/${uid}/bus:U"
-          ];
+          ] ++ (prive.podman.${cname}.volumes or [ ]);   # dossiers privés, dans sops/prive-*.yaml
 
           extraOptions = [
             "--interactive" "--tty" "--read-only" "--userns=keep-id"
