@@ -106,9 +106,6 @@ if [ -d "$github/.git" ]; then
   fi
 fi
 if [ -e "$flake/flake.lock" ]; then
-  if [ -e "$github/flake.lock" ] && ! cmp -s "$github/flake.lock" "$flake/flake.lock"; then
-    agir "flake.lock différent de celui de GitHub (à y envoyer après une mise à jour)"
-  fi
   # Âge du nixpkgs principal, celui de l'entrée "nixpkgs" de la racine
   date_=$(tr -d ' \n' < "$flake/flake.lock" | {
       lock=$(cat)
