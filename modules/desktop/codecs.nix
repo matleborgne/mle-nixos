@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgsUnstable, ... }:
 
 {
 
@@ -20,7 +20,7 @@
     # Activation des services
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     
-    environment.systemPackages = with pkgs; [
+    environment.systemPackages = with pkgsUnstable; [
       gst_all_1.gstreamer
       gst_all_1.gst-plugins-base
       gst_all_1.gst-plugins-good
@@ -32,7 +32,7 @@
       mesa driversi686Linux.mesa
     ] ++
 
-    [(pkgs.ffmpeg-full.override {
+    [(pkgsUnstable.ffmpeg-full.override {
       withUnfree = true;
     })];
 
