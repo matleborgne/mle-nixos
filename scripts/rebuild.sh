@@ -20,7 +20,7 @@ aide() {
   cat <<EOF
 Rebuild NixOS avec les données privées de sops/
 
-Usage : rebuild.sh <role> [action] [options de nixos-rebuild]
+Usage : mle rebuild <role> [action] [options de nixos-rebuild]
 
 Actions
   switch         Installe et active tout de suite (par défaut)
