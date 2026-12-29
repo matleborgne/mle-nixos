@@ -18,6 +18,7 @@
 #           looking_glass: true            # facultatif, mémoire partagée de 128 Mo
 #           partages:                      # facultatif, nom vu dans la VM: dossier de l'hôte
 #               documents: /srv/documents
+#           pci: [ "15:00.0", "15:00.1" ]  # facultatif, cartes de l'hôte confiées à la VM (voir lspci)
 #           peripheriques: |               # facultatif, XML ajouté tel quel dans <devices>
 #               <tpm model='tpm-crb'><backend type='emulator' version='2.0'/></tpm>
 
@@ -36,11 +37,27 @@
 
       # Une valeur oubliée ou mal orthographiée arrête le rebuild
       obligatoires = [ "vcpu" "ram" "mac" ];
-      facultatifs = [ "disque" "os" "looking_glass" "partages" "peripheriques" ];
+      facultatifs = [ "disque" "os" "looking_glass" "partages" "pci" "peripheriques" ];
       erreurs = lib.concatLists (lib.mapAttrsToList (nom: vm:
         map (c: "${nom} : ${c} manque") (lib.subtractLists (builtins.attrNames vm) obligatoires)
         ++ map (c: "${nom} : ${c} inconnu") (lib.subtractLists (obligatoires ++ facultatifs) (builtins.attrNames vm))
+        ++ map (c: "${nom} : adresse pci invalide : ${toString c}") (builtins.filter (c: lirePci c == null) (vm.pci or [ ]))
       ) vms);
+
+      # "15:00.1" -> [ "15" "00" "1" ], comme affiché par lspci
+      lirePci = adresse: builtins.match "([0-9a-f]{2}):([0-9a-f]{2})\\.([0-7])" (toString adresse);
+
+      # Chaque carte a sa place fixe dans la VM, à partir du bus 0x0c
+      cartePci = i: adresse:
+        let hote = lirePci adresse;
+        in ''
+          <hostdev mode="subsystem" type="pci" managed="yes">
+            <source>
+              <address domain="0x0000" bus="0x${builtins.elemAt hote 0}" slot="0x${builtins.elemAt hote 1}" function="0x${builtins.elemAt hote 2}"/>
+            </source>
+            <address type="pci" domain="0x0000" bus="0x${lib.toLower (lib.fixedWidthString 2 "0" (lib.toHexString (12 + i)))}" slot="0x00" function="0x0"/>
+          </hostdev>
+        '';
 
       e = valeur: lib.escapeXML (toString valeur);
 
@@ -137,6 +154,9 @@
               <target type="virtio" name="com.redhat.spice.0"/>
               <address type="virtio-serial" controller="0" bus="0" port="1"/>
             </channel>
+
+            <!-- PCI PASSTHROUGH -->
+            ${lib.concatStrings (lib.imap0 cartePci (vm.pci or [ ]))}
 
             ${lib.optionalString (vm.looking_glass or false) ''
               <!-- LOOKING GLASS SHARED MEMORY -->
