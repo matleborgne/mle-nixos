@@ -446,10 +446,13 @@ case "$gpu" in
   *" 0x8086:"*) modules+=(intelgpu) ;;
 esac
 
-# Carte réseau Realtek RTL8125, aussi vendue sous le nom Killer E3000
-case "$pci" in
-  *" 0x10ec:0x8125"*|*" 0x10ec:0x8162"*|*" 0x10ec:0x3000"*) modules+=(rtl8125) ;;
-esac
+# Cartes réseau Realtek rapides, toutes gérées par le pilote r8169 :
+#   RTL8125 (2,5 Gb/s) : 8125, 8162, 3000 (Killer E3000)
+#   RTL8126 (5 Gb/s)   : 8126, 5000 (Killer E5000)
+#   RTL8127 (10 Gb/s)  : 8127
+if grep -qE " 0x10ec:0x(8125|8162|3000|8126|5000|8127)$" <<< "$pci"; then
+  modules+=(rtl8125)
+fi
 
 if [ "${#modules[@]}" -gt 0 ]; then
   ligne 1 "mle:"
