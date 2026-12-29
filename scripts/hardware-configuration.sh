@@ -425,11 +425,12 @@ fi
 
 modules=()
 
-# Liste PCI (absente de certains environnements minimaux)
+# Cartes PCI, "classe fabricant:modèle", lues directement dans le noyau
 pci=""
-if command -v lspci > /dev/null; then pci=$(lspci)
-else warn "lspci absent : carte graphique et réseau non détectées"
-fi
+for d in /sys/bus/pci/devices/*; do
+  [ -r "$d/device" ] || continue
+  pci+="$(cat "$d/class") $(cat "$d/vendor"):$(cat "$d/device")"$'\n'
+done
 
 # Microcode et firmware du CPU
 case "$(grep -m1 vendor_id /proc/cpuinfo | awk '{ print $NF }')" in
@@ -437,15 +438,18 @@ case "$(grep -m1 vendor_id /proc/cpuinfo | awk '{ print $NF }')" in
   GenuineIntel) modules+=(intelcpu) ;;
 esac
 
-# Carte graphique (priorité Nvidia > AMD > Intel)
-gpu=$(grep -E "VGA|3D controller|Display controller" <<< "$pci" || true)
-if   grep -qi "Nvidia" <<< "$gpu"; then modules+=(nvidia)
-elif grep -qi "AMD"    <<< "$gpu"; then modules+=(amdgpu)
-elif grep -qi "Intel"  <<< "$gpu"; then modules+=(intelgpu)
-fi
+# Carte graphique : classe 0x03 (priorité Nvidia > AMD > Intel)
+gpu=$(grep "^0x03" <<< "$pci" || true)
+case "$gpu" in
+  *" 0x10de:"*) modules+=(nvidia) ;;
+  *" 0x1002:"*) modules+=(amdgpu) ;;
+  *" 0x8086:"*) modules+=(intelgpu) ;;
+esac
 
-# Carte réseau Realtek RTL8125
-if grep -i "ethernet" <<< "$pci" | grep -qi "RTL8125"; then modules+=(rtl8125); fi
+# Carte réseau Realtek RTL8125, aussi vendue sous le nom Killer E3000
+case "$pci" in
+  *" 0x10ec:0x8125"*|*" 0x10ec:0x8162"*|*" 0x10ec:0x3000"*) modules+=(rtl8125) ;;
+esac
 
 if [ "${#modules[@]}" -gt 0 ]; then
   ligne 1 "mle:"
