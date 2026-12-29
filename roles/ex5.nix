@@ -67,6 +67,7 @@
       amdcpu-undervolt.enable = true;
       amdgpu-undervolt.enable = true;
       libvirt.enable = true;
+      libvirt-vms.enable = true;
       pci-passthrough.enable = true;
       sshfs.enable = true;
     };
@@ -78,7 +79,6 @@
 
     secrets = {
       libvirt-vm101.enable = true;
-      libvirt-vm102.enable = true;
       libvirt-vm103.enable = true;
       libvirt-vm201.enable = true;
       libvirt-vm202.enable = true;
