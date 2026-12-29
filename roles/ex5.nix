@@ -78,7 +78,6 @@
     };
 
     secrets = {
-      libvirt-vm101.enable = true;
       libvirt-vm103.enable = true;
       libvirt-vm201.enable = true;
       libvirt-vm202.enable = true;
