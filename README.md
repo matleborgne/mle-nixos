@@ -8,3 +8,5 @@ C’est un dépôt NixOS en flake pour un parc de machines personnelles. Il déc
 - secrets/ : en réalité un gabarit avec des valeurs factices (UUID aaa/bbb, mot de passe masqué). Les vraies données sont dans un dossier privé qui n’est pas sur GitHub.
 
 Déploiement : le dépôt public est cloné dans /etc/nixos/github, puis github-autosync.sh le copie par rsync vers /etc/nixos/build, qui contient aussi les secrets privés. mlemodules.sh y génère les default.nix d’imports, et hardware-configuration.sh génère la config matérielle de chaque machine. mleupdater déclenche ces scripts à l’activation du système.
+
+La ligne de commande "mle" permet d'avoir accès à un ensemble de scripts permettant la synchronisation des modules avec le github à jour, le rebuild --flake selon plusieurs critères, et la prise en compte des secrets et configurations privées et chiffrées avec sops.
