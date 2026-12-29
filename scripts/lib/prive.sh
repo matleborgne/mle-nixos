@@ -7,10 +7,12 @@
 #   $flake, $sops        dossiers du dépôt et des fichiers sops
 #   verifie_role <role>  s'arrête si roles/<role>.nix n'existe pas
 #   role_local           role de cette machine, d'après son nom
-#   charge_prive <role>  déchiffre, puis remplit le tableau $prive
+#   charge_prive <role>  déchiffre, puis fait pointer $flake vers une copie
+#                        temporaire du dépôt, avec les vraies données dans prive/
 
-flake=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )/../.." && pwd )
-sops=${SOPS_DIR:-$flake/sops}
+depot=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )/../.." && pwd )
+flake=$depot
+sops=${SOPS_DIR:-$depot/sops}
 
 # "nix shell" n'est pas activé par défaut sur l'ISO d'installation
 export NIX_CONFIG="${NIX_CONFIG:-}"$'\n'"extra-experimental-features = nix-command flakes"
@@ -59,11 +61,15 @@ dechiffre_prive() {
 }
 
 # Déchiffre la machine, puis ce qu'elle inclut. Les secrets restent chiffrés
-# $prive s'ajoute ensuite à n'importe quelle commande nix
+# Les commandes nix utilisent ensuite $flake comme d'habitude. Une copie plutôt
+# que --override-input, qui affiche un avertissement sur flake.lock à chaque fois
 charge_prive() {
-  local tmp nom noms
-  tmp=$(mktemp -d)
-  dossiers_prive+=("$tmp")
+  local copie tmp nom noms
+  copie=$(mktemp -d)                  # lisible par toi seul
+  dossiers_prive+=("$copie")
+  mkdir -p "$copie/depot/prive"
+  cp -a "$depot/." "$copie/depot/"
+  tmp=$copie/depot/prive
 
   dechiffre_prive "$1" "$tmp/prive.json"
   noms=$(nix shell nixpkgs#jq -c jq -r '.inclure // [] | .[]' "$tmp/prive.json")
@@ -78,5 +84,6 @@ charge_prive() {
 
   cp "$sops"/*.yaml "$tmp/"
   # shellcheck disable=SC2034
-  prive=(--override-input prive "path:$tmp")
+  prive=()                            # plus rien à ajouter aux commandes
+  flake=$copie/depot
 }
