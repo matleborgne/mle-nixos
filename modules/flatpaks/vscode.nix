@@ -89,7 +89,7 @@
       wantedBy = [ "default.target" ];
       path = [ pkgs.bash pkgs.flatpak ];
       script = ''
-        flatpak install --or-update --noninteractive com.vscodium.codium
+        flatpak install --or-update --system --noninteractive com.vscodium.codium
 
         bash ${preferences}
 
