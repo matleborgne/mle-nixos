@@ -89,7 +89,7 @@
       wantedBy = [ "default.target" ];
       path = [ pkgs.bash pkgs.flatpak ];
       script = ''
-        flatpak install --or-update --system --noninteractive com.vscodium.codium
+        flatpak install --or-update --system --noninteractive flathub com.vscodium.codium
 
         bash ${preferences}
 
@@ -111,17 +111,6 @@
     #  ${pkgs.sudo}/bin/sudo -u ${user} systemctl --user start flatpak-vscode
     #'';
 
-    systemd.services.flatpak-vscode-shortcut = {
-      wantedBy = [ "multi-user.target" ];
-      script = ''
-        echo "[Desktop Entry]
-        Type=Application
-        Name=VSCodium
-        Exec=flatpak run com.vscodium.codium
-        Icon=visual-studio-code" > /home/"${user}"/.local/share/applications/codium.desktop
-      '';
-    };
-    
   });
 
 }
