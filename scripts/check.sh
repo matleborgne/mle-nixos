@@ -18,13 +18,13 @@ echecs=0
 
 for role in "${roles[@]}"; do
   # Machine pas encore migrée : évaluée avec l'exemple public
-  prive=()
+  flake=$depot
   note="(sans données privées)"
   if [ -e "$sops/prive-$role.yaml" ]; then charge_prive "$role"; note=""; fi
 
   printf '%-14s ' "$role"
   if nix eval --raw "$flake#nixosConfigurations.$role.config.system.build.toplevel.drvPath" \
-       "${prive[@]}" > /dev/null 2> "$journal/$role"; then
+       > /dev/null 2> "$journal/$role"; then
     echo "OK $note"
   else
     echo "ERREUR $note"
