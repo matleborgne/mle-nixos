@@ -29,6 +29,7 @@
   mle = {
 
     apps = {
+      mle-cli.enable = true;
       codium.enable = true;
       ddcutil.enable = true;
       firefox.enable = true;
