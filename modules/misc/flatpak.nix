@@ -38,6 +38,11 @@
     systemd.services.flathubRepo = {
       wantedBy = [ "multi-user.target" ];
       path = [ pkgs.flatpak ];
+      # Réessaie tant que le réseau n'est pas prêt
+      serviceConfig = {
+        Restart = "on-failure";
+        RestartSec = 30;
+      };
       script = ''
         flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
       '';
