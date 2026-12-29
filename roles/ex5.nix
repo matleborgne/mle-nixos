@@ -52,7 +52,7 @@
     };
 
     containers.podman = {
-      firefox-arch.enable = true;
+      firefox-arch = { enable = true; vpn = true; };
       freefilesync-tumble.enable = true;
     };
 
