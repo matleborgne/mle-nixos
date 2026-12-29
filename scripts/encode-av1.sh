@@ -21,8 +21,7 @@
 # métadonnées HDR étant lues sur la source ; l'audio, les sous-titres et les
 # chapitres sont ensuite recopiés depuis la source. Un encodage interrompu
 # reprend là où il s'était arrêté en relançant la même commande.
-# Sous NixOS, les chemins des plugins VapourSynth @bestsource@ et @mvtools@
-# sont remplacés à la construction du paquet (voir la config).
+# Les plugins VapourSynth (bestsource, mvtools) sont installés par mle.misc.av1.
 # Tout le script est dans un bloc { … } : bash le lit en entier avant de
 # l'exécuter, donc remplacer ce fichier pendant un encodage est sans danger.
 {
@@ -479,10 +478,14 @@ superieur() { awk -v a="$1" -v b="$2" 'BEGIN { exit !(a > b) }'; }
 # sortie, qui permet de reprendre un encodage interrompu.
 crf_repris=''
 if [[ $denoise == 1 ]]; then
-  # Chemins des plugins VapourSynth : remplacés par Nix à la construction du
-  # paquet. S'ils ne le sont pas, les plugins doivent être chargés automatiquement.
-  vs_bestsource='@bestsource@'
-  vs_mvtools='@mvtools@'
+  # Plugins VapourSynth : NixOS les relie tous dans ce dossier. realpath donne
+  # leur chemin dans le store, qui ne change pas si un rebuild a lieu pendant l'encodage.
+  vs_plugins=${ENCODE_HDR_PLUGINS:-/run/current-system/sw/lib/vapoursynth}
+  for p in bestsource.so libmvtools.so; do
+    [[ -e $vs_plugins/$p ]] || erreur "plugin VapourSynth introuvable : $vs_plugins/$p (activer mle.misc.av1, puis rebuild)."
+  done
+  vs_bestsource=$(realpath -- "$vs_plugins/bestsource.so")
+  vs_mvtools=$(realpath -- "$vs_plugins/libmvtools.so")
 
   src_abs=$(realpath -- "$src")
   output=${output:-${src%.*}.av1.mkv}
@@ -561,8 +564,6 @@ SRC = $(py "$src_abs")
 
 for ns, path in (("bs", $(py "$vs_bestsource")), ("mv", $(py "$vs_mvtools"))):
     if not hasattr(core, ns):
-        if path.startswith("@"):
-            raise vs.Error(f"plugin VapourSynth '{ns}' introuvable (chemin non renseigné par Nix)")
         core.std.LoadPlugin(path)
 
 src = core.bs.VideoSource(SRC)
