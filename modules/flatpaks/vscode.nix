@@ -57,9 +57,7 @@
       codium --install-extension github.github-vscode-theme
     '';
 
-    preferences = ''
-      #!/bin/bash
-      cat <<- 'EEOOFF' > ~/.var/app/com.vscodium.codium/config/VSCodium/User/settings.json
+    settingsJson = pkgs.writeText "vscodium-settings.json" ''
       {
         "workbench.colorTheme": "Visual Studio Light",
         "workbench.statusBar.visible": false,
@@ -68,7 +66,6 @@
         "editor.minimap.enabled": false,
         "window.zoomLevel": 0.8,
       }
-      EEOOFF
     '';
 
   in {
@@ -88,10 +85,18 @@
     systemd.user.services.flatpak-vscode = {
       wantedBy = [ "default.target" ];
       path = [ pkgs.bash pkgs.flatpak ];
+      # Réessaie si le réseau n'est pas encore prêt, 10 fois au plus
+      startLimitIntervalSec = 1800;
+      startLimitBurst = 10;
+      serviceConfig = {
+        Restart = "on-failure";
+        RestartSec = 60;
+      };
       script = ''
         flatpak install --or-update --system --noninteractive flathub com.vscodium.codium
 
-        bash ${preferences}
+        # Réglages remis à l'identique à chaque session (-D crée le dossier)
+        install -Dm644 ${settingsJson} ~/.var/app/com.vscodium.codium/config/VSCodium/User/settings.json
 
         cat << EOF | flatpak run --command=/bin/bash com.vscodium.codium
           echo ${pythonDeps} > /var/data/vscode-pythonDeps.sh
