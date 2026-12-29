@@ -43,7 +43,7 @@
       wantedBy = [ "default.target" ];
       path = [ pkgs.bash pkgs.flatpak ];
       script = ''
-        flatpak install --or-update --noninteractive org.kde.kdenlive
+        flatpak install --or-update --system --noninteractive org.kde.kdenlive
 
         cat << EOF | flatpak run --command=/bin/bash org.kde.kdenlive
           # TODO : command line for installing SAM2 object detection
