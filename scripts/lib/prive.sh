@@ -71,6 +71,11 @@ charge_prive() {
     dechiffre_prive "$nom" "$tmp/prive-$nom.json"
   done
 
+  # Ces données finissent lisibles dans /nix/store
+  if grep -qE "PRIVATE KEY-----|AGE-SECRET-KEY" "$tmp"/*.json; then
+    stop "clé privée trouvée dans un fichier prive-*.yaml : range-la dans un fichier de secrets"
+  fi
+
   cp "$sops"/*.yaml "$tmp/"
   # shellcheck disable=SC2034
   prive=(--override-input prive "path:$tmp")
