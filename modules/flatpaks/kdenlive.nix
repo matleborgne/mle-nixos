@@ -20,12 +20,7 @@
   
   config = lib.mkIf config.mle.flatpaks.kdenlive.enable (
 
-  let
-    allUsers = builtins.attrNames config.users.users;
-    normalUsers = builtins.filter (user: config.users.users.${user}.isNormalUser) allUsers;
-    user = (if builtins.length normalUsers > 0 then builtins.elemAt normalUsers 0 else "root");
-
-  in {
+  {
 
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -43,23 +38,15 @@
       wantedBy = [ "default.target" ];
       path = [ pkgs.bash pkgs.flatpak ];
       script = ''
-        flatpak install --or-update --system --noninteractive org.kde.kdenlive
+        flatpak install --or-update --system --noninteractive flathub org.kde.kdenlive
+
+        # Taille du texte, appliquée aussi depuis l'icône fournie par le flatpak
+        flatpak override --user --env=QT_FONT_DPI=110 org.kde.kdenlive
 
         cat << EOF | flatpak run --command=/bin/bash org.kde.kdenlive
           # TODO : command line for installing SAM2 object detection
           # and other AI tools
         EOF
-      '';
-    };
-
-    systemd.services.flatpak-kdenlive-shortcut = {
-      wantedBy = [ "multi-user.target" ];
-      script = ''
-        echo "[Desktop Entry]
-        Type=Application
-        Name=Kdenlive
-        Exec=flatpak run --env=QT_FONT_DPI=110 org.kde.kdenlive
-        Icon=kdenlive" > /home/"${user}"/.local/share/applications/kdenlive.desktop
       '';
     };
 
