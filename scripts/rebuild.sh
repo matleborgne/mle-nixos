@@ -3,17 +3,24 @@ set -euo pipefail
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Rebuild avec les données privées
-#   ./scripts/rebuild.sh <role> [switch|boot|test|build]
+#   ./scripts/rebuild.sh <role> [action] [options de nixos-rebuild]
+#
+# Actions : switch (défaut), boot, test, build, dry-activate...
+#           install : première installation, système monté sur /mnt
 #
 # Lit sops/prive-<role>.yaml, puis un sops/prive-<nom>.yaml
 # pour chaque nom de sa liste "inclure"
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-role=${1:?"Usage : rebuild.sh <role> [switch|boot|test|build]"}
+role=${1:?"Usage : rebuild.sh <role> [action] [options de nixos-rebuild]"}
 action=${2:-switch}
+options=("${@:3}")
 
 flake=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )/.." && pwd )
 sops=${SOPS_DIR:-$flake/sops}
+
+# "nix shell" n'est pas activé par défaut sur l'ISO d'installation
+export NIX_CONFIG="${NIX_CONFIG:-}"$'\n'"extra-experimental-features = nix-command flakes"
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -46,4 +53,10 @@ done
 cp "$sops"/*.yaml "$tmp/"
 
 # 3. Rebuild, en remplaçant l'exemple de GitHub
-sudo nixos-rebuild "$action" --flake "$flake#$role" --override-input prive "path:$tmp"
+cible=(--flake "$flake#$role" --override-input prive "path:$tmp" "${options[@]}")
+
+case "$action" in
+  install)                      sudo nixos-install "${cible[@]}" ;;
+  build|dry-build|build-vm)     nixos-rebuild "$action" "${cible[@]}" ;;   # rien à installer
+  *)                            sudo nixos-rebuild "$action" "${cible[@]}" ;;
+esac
