@@ -41,7 +41,7 @@
         flatpak install --or-update --system --noninteractive flathub org.kde.kdenlive
 
         # Taille du texte, appliquée aussi depuis l'icône fournie par le flatpak
-        flatpak override --user --env=QT_FONT_DPI=110 org.kde.kdenlive
+        flatpak override --user --env=QT_FONT_DPI=105 org.kde.kdenlive
 
         cat << EOF | flatpak run --command=/bin/bash org.kde.kdenlive
           # TODO : command line for installing SAM2 object detection
