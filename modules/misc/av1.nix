@@ -50,7 +50,7 @@
           ${util-linux}/bin/taskset -c 0-13,16-29 ${util-linux}/bin/chrt --idle 0 "$@"
       '')
       
-    ]
+    ];
 
   };  
 }
