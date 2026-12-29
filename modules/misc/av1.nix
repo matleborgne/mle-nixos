@@ -50,16 +50,7 @@
           ${util-linux}/bin/taskset -c 0-13,16-29 ${util-linux}/bin/chrt --idle 0 "$@"
       '')
       
-    ] ++ lib.optional (builtins.pathExists ../../secrets/scripts/encode-hdr.sh)
-      (writeShellApplication {
-        name = "encode-hdr";              # nom de la commande
-        runtimeInputs = [ ab-av1 jq util-linux coreutils gawk vapoursynth ];
-        text = builtins.replaceStrings
-          [ "@bestsource@" "@mvtools@" ]
-          [ "${vapoursynth-bestsource}/lib/vapoursynth/bestsource.so"
-            "${vapoursynth-mvtools}/lib/vapoursynth/libmvtools.so" ]
-          (builtins.readFile ../../secrets/scripts/encode-hdr.sh);
-      });
+    ]
 
   };  
 }
