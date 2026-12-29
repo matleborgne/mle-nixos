@@ -2,11 +2,10 @@
 set -euo pipefail
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Trouve le dossier d'un paquet dans /nix/store
-#   mle store <paquet>
+# Trouve les entrées de /nix/store qui correspondent à un motif
+#   mle store <motif>
 #
-# Le chemin sort seul sur stdout, le reste sur stderr :
-#   ls (mle store firefox)/bin
+# Les chemins sortent sur stdout, les titres sur stderr
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 source "$( dirname -- "${BASH_SOURCE[0]}" )/lib/prive.sh"
@@ -15,23 +14,21 @@ systeme=/run/current-system
 
 aide() {
   cat <<EOF
-Trouve le dossier d'un paquet dans /nix/store
+Trouve toutes les entrées de /nix/store qui correspondent à un motif
 
-Usage : mle store <paquet ou commande>
+Usage : mle store <motif>
 
-Cherche dans cet ordre, et s'arrête au premier résultat
-  1. Paquets installés
-  2. Commandes          mle store rg trouve ripgrep
-  3. Dépendances du système
-  4. Reste du store     anciennes versions, essais avec nix shell
+Le motif est cherché dans le nom et la version, sans tenir compte des
+majuscules. C'est une expression régulière : ^ début du nom, $ fin
 
 Exemples
-  mle store firefox
-  ls (mle store firefox)/bin
+  mle store firefox            Tout ce qui contient firefox
+  mle store '^firefox-[0-9]'   Firefox seulement, toutes versions
+  mle store rg                 Aussi le paquet qui fournit la commande rg
+
+Les .drv (recettes de construction) ne sont pas affichés
 EOF
 }
-
-dit() { echo "$*" >&2; }
 
 # Paquets installés, ceux du système et ceux de l'utilisateur
 installes() {
@@ -49,23 +46,14 @@ installes() {
 
 dependances() { nix-store -qR "$systeme"; }
 
-# Dossiers seulement : ni .drv, ni archives
-reste_store() { find /nix/store -mindepth 1 -maxdepth 1 -type d -name '*-*'; }
+tout_store() { find /nix/store -mindepth 1 -maxdepth 1 -name '*-*' ! -name '*.drv' ! -name '*.lock' ! -name '.*'; }
 
-# chemin -> "nom chemin", sans la version : comme dans Nix, elle commence
-# au premier tiret suivi d'autre chose qu'une lettre
-avec_nom() {
-  awk '{
-    nom = substr($0, length("/nix/store/") + 34)    # 32 caractères de hash et un tiret
-    if (match(nom, /-[^a-zA-Z]/)) nom = substr(nom, 1, RSTART - 1)
-    print nom, $0
-  }'
-}
-
-# Garde le nom exact, sans les sorties annexes (documentation, en-têtes...)
-nomme() {
-  avec_nom | awk -v n="$1" 'tolower($1) == tolower(n) { print $2 }' \
-    | { grep -vE -- '-(man|doc|devdoc|info|dev|debug|terminfo)$' || true; } | sort -u
+# Garde les chemins dont le nom correspond au motif, triés par nom
+# Le nom commence au 45e caractère, après /nix/store/<hash>-
+filtre() {
+  MOTIF=$1 awk '
+    BEGIN { m = tolower(ENVIRON["MOTIF"]) }
+    { nom = tolower(substr($0, 45)); if (nom ~ m) print nom "\t" $0 }' | sort -V | cut -f2
 }
 
 commande() {
@@ -75,26 +63,32 @@ commande() {
   case "$c" in /nix/store/*) cut -d/ -f1-4 <<< "$c" ;; esac
 }
 
+# groupe <titre> <liste> : affiche ce qui est dans la liste et pas encore affiché
+reste=""
+groupe() {
+  local trouve
+  trouve=$(grep -Fx -f <(echo "$2") <<< "$reste" || true)
+  [ -n "$trouve" ] || return 0
+  echo "── $1" >&2
+  echo "$trouve"
+  reste=$(grep -vFx -f <(echo "$trouve") <<< "$reste" || true)
+}
+
 case "${1:-}" in
   ""|-h|--help|help)  aide; exit 0 ;;
-  --noms)             installes | avec_nom | cut -d' ' -f1 | sort -u; exit 0 ;;
+  --noms)             installes | cut -c45- | sed 's/-[^a-zA-Z].*//' | sort -u; exit 0 ;;
 esac
 
-nom=$1
+motif=$1
+cmd=$(commande "$motif")
+reste=$(tout_store | filtre "$motif") || stop "motif invalide : $motif"
+if [ -n "$cmd" ] && ! grep -qFx -- "$cmd" <<< "$reste"; then reste=$cmd$'\n'$reste; fi
+[ -n "$reste" ] || stop "aucune entrée ne correspond à \"$motif\" dans /nix/store"
 
-trouve=$(installes | nomme "$nom")
-if [ -n "$trouve" ]; then echo "$trouve"; exit 0; fi
-
-trouve=$(commande "$nom")
-if [ -n "$trouve" ]; then dit "Commande fournie par :"; echo "$trouve"; exit 0; fi
-
-trouve=$(dependances | nomme "$nom")
-if [ -n "$trouve" ]; then dit "Dépendance du système :"; echo "$trouve"; exit 0; fi
-
-trouve=$(reste_store | nomme "$nom")
-if [ -n "$trouve" ]; then dit "Dans le store, mais pas dans le système actif :"; echo "$trouve"; exit 0; fi
-
-dit "Aucun paquet nommé \"$nom\" dans le store"
-proches=$(dependances | avec_nom | cut -d' ' -f1 | sort -u | grep -iF -- "$nom" | head -n 15 || true)
-[ -z "$proches" ] || dit "Noms proches :"$'\n'"$(sed 's/^/  /' <<< "$proches")"
-exit 1
+[ -z "$cmd" ] || groupe "Fournit la commande $motif" "$cmd"
+groupe "Installé" "$(installes)"
+groupe "Dépendance du système actif" "$(dependances)"
+if [ -n "$reste" ]; then
+  echo "── Hors du système actif (anciennes versions, essais...)" >&2
+  echo "$reste"
+fi
