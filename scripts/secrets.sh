@@ -128,7 +128,7 @@ cles() {
 adresse_sauvegarde() {
   local a
   charge_prive "$(role_local)"
-  a=$(nix shell nixpkgs#jq -c jq -rs 'map(.sauvegarde_sops // empty) | last // empty' "${prive[2]#path:}"/*.json)
+  a=$(nix shell nixpkgs#jq -c jq -rs 'map(.sauvegarde_sops // empty) | last // empty' "$flake"/prive/*.json)
   [ -n "$a" ] || stop "aucune adresse : ajoute sauvegarde_sops dans prive-$(role_local).yaml, ou donne-la en argument"
   adresse=$a
 }
