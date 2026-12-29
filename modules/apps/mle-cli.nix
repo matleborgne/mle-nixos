@@ -98,7 +98,8 @@
       complete -c mle -n "__mle_commande check" -a "(mle --roles)"
       complete -c mle -n "__mle_commande rebuild; and __mle_position 3" \
         -a "switch boot test build dry-activate install"
-      complete -c mle -n "not __mle_position 1; and not __mle_commande rebuild diff repl eval check status secrets cleanup" -F
+      complete -c mle -n "not __mle_position 1; and not __mle_commande rebuild diff repl eval check status secrets cleanup store" -F
+      complete -c mle -n "__mle_commande store; and __mle_position 2" -a "(mle store --noms)"
       complete -c mle -n "__mle_commande secrets; and __mle_position 2" \
         -a "list edit keys push pull"
       complete -c mle -n "__mle_commande secrets; and __mle_position 3; and contains -- (commandline -opc)[3] edit keys" \
