@@ -36,6 +36,10 @@
       };
     };
 
+    # ffmpeg réservé à scripts/encode-av1.sh : même version de SVT-AV1 que
+    # SvtAv1EncApp plus bas. Le ffmpeg du reste du système ne change pas.
+    environment.etc."encode-av1/bin".source = "${lib.getBin pkgsUnstable.ffmpeg-full}/bin";
+
     environment.systemPackages = with pkgsUnstable; [
    
       ab-av1
@@ -54,5 +58,3 @@
 
   };  
 }
-
-
