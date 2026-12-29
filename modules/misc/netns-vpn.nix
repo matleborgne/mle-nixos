@@ -55,7 +55,8 @@
           message = "netns-vpn : valeurs manquantes dans prive-*.yaml : ${toString manquants}";
         }
         {
-          assertion = config.sops.secrets ? ${secret};
+          # Sans fichier source, le secret n'est déclaré qu'ici, donc absent du YAML
+          assertion = (builtins.tryEval "${config.sops.secrets.${secret}.sopsFile}").success;
           message = "netns-vpn : clé privée ${secret} absente des secrets sops";
         }
       ];
@@ -95,6 +96,10 @@
           persistentKeepalive = 25;
         }];
       };
+
+      # Le chemin de la clé ne change jamais : sans ceci, une nouvelle clé
+      # ne serait lue qu'au prochain démarrage
+      sops.secrets.${secret}.restartUnits = [ "wireguard-wgproton.service" ];
 
       systemd.services.wireguard-wgproton = {
         bindsTo = [ "netns@vpn.service" ];
