@@ -12,12 +12,56 @@ set -euo pipefail
 # pour chaque nom de sa liste "inclure"
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-role=${1:?"Usage : rebuild.sh <role> [action] [options de nixos-rebuild]"}
+flake=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )/.." && pwd )
+sops=${SOPS_DIR:-$flake/sops}
+
+aide() {
+  local f nom etat
+  cat <<EOF
+Rebuild NixOS avec les données privées de sops/
+
+Usage : rebuild.sh <role> [action] [options de nixos-rebuild]
+
+Actions
+  switch         Installe et active tout de suite (par défaut)
+  boot           Installe, activé au prochain redémarrage
+  test           Active sans l'ajouter au menu de démarrage
+  build          Construit seulement, résultat dans ./result
+  dry-activate   Montre ce qui serait redémarré, sans rien changer
+  install        Première installation, système monté sur /mnt
+
+Rôles
+EOF
+  for f in "$flake"/roles/*.nix; do
+    nom=$(basename "$f" .nix)
+    etat=""
+    [ -e "$sops/prive-$nom.yaml" ] || etat="(sops/prive-$nom.yaml absent)"
+    printf '  %-14s %s\n' "$nom" "$etat"
+  done
+  cat <<EOF
+
+Exemples
+  rebuild.sh ex5
+  rebuild.sh ex5 boot
+  rebuild.sh ex5 build --show-trace
+
+Sans ce script
+  nix flake update                        Met à jour flake.lock
+  sudo nixos-rebuild switch --rollback    Revient à la version précédente
+EOF
+}
+
+case "${1:-}" in ""|-h|--help|help) aide; exit 0 ;; esac
+
+role=$1
 action=${2:-switch}
 options=("${@:3}")
 
-flake=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )/.." && pwd )
-sops=${SOPS_DIR:-$flake/sops}
+if [ ! -e "$flake/roles/$role.nix" ]; then
+  echo "STOP : le rôle \"$role\" n'existe pas" >&2
+  echo "Lance rebuild.sh sans argument pour voir la liste" >&2
+  exit 1
+fi
 
 # "nix shell" n'est pas activé par défaut sur l'ISO d'installation
 export NIX_CONFIG="${NIX_CONFIG:-}"$'\n'"extra-experimental-features = nix-command flakes"
