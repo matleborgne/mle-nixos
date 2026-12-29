@@ -82,22 +82,23 @@
       exec ${pkgs.bash}/bin/bash "$script" "$@"
     '';
 
-    # Touche tabulation dans fish : commandes, puis rôles et actions de rebuild
+    # Touche tabulation dans fish : commandes, puis rôles et actions
     completion = pkgs.writeTextDir "share/fish/vendor_completions.d/mle.fish" ''
       function __mle_position
         test (count (commandline -opc)) -eq $argv[1]
       end
-      function __mle_rebuild
+      function __mle_commande
         set -l mots (commandline -opc)
-        test (count $mots) -ge 2; and test "$mots[2]" = rebuild
+        test (count $mots) -ge 2; and contains -- "$mots[2]" $argv
       end
 
       complete -c mle -f
       complete -c mle -n "__mle_position 1" -a "(mle --liste)"
-      complete -c mle -n "__mle_rebuild; and __mle_position 2" -a "(mle --roles)"
-      complete -c mle -n "__mle_rebuild; and __mle_position 3" \
+      complete -c mle -n "__mle_commande rebuild diff repl eval; and __mle_position 2" -a "(mle --roles)"
+      complete -c mle -n "__mle_commande check" -a "(mle --roles)"
+      complete -c mle -n "__mle_commande rebuild; and __mle_position 3" \
         -a "switch boot test build dry-activate install"
-      complete -c mle -n "not __mle_position 1; and not __mle_rebuild" -F
+      complete -c mle -n "not __mle_position 1; and not __mle_commande rebuild diff repl eval check" -F
     '';
 
   in {
