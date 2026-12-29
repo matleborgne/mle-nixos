@@ -347,17 +347,6 @@ else
   echo ">> Cœurs physiques laissés libres : $free"
 fi
 
-# --- ffmpeg ------------------------------------------------------------------
-# Celui de mle.misc.av1 a la même version de SVT-AV1 que SvtAv1EncApp : la
-# recherche du CRF et l'encodage final utilisent ainsi le même encodeur.
-ffmpeg_dir=${ENCODE_HDR_FFMPEG:-/etc/encode-av1/bin}
-if [[ -x $ffmpeg_dir/ffmpeg ]]; then
-  export PATH=$ffmpeg_dir:$PATH
-else
-  echo ">> Attention : $ffmpeg_dir absent (rebuild à faire ?), ffmpeg du système utilisé" >&2
-fi
-echo ">> ffmpeg : $(realpath -- "$(command -v ffmpeg)")"
-
 # --- Analyse de la source ----------------------------------------------------
 probe=$(ffprobe -v error -select_streams v:0 -show_streams -of json "$src")
 
