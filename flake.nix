@@ -42,6 +42,7 @@
     nixpkgs-unstable,
     nixos-hardware,
     home-manager,
+    av1-gtk4,
     ...
   } @inputs:
 
