@@ -9,7 +9,11 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
-    #utils.url = "github:numtide/flake-utils";
+
+    av1-gtk4 = {
+      url = "github:matleborgne/av1-gtk4";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -37,6 +41,7 @@
     nixpkgs,
     nixpkgs-unstable,
     nixos-hardware,
+    av1-gtk4,
     home-manager,
     ...
   } @inputs:
