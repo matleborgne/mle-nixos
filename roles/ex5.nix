@@ -22,6 +22,8 @@
   # Kernel is buggy now
   boot.kernelPackages = pkgs.linuxPackages_zen; 
 
+  programs.av1-gtk4.enable = true;
+
   # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   # 2- Activation of mle.modules
   # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
