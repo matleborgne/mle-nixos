@@ -96,6 +96,7 @@
         nixosModules.secrets
         home-manager.nixosModules.default
         inputs.sops-nix.nixosModules.sops
+        inputs.av1-gtk4.nixosModules.default
         ./base.nix
 
         {
