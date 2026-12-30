@@ -41,7 +41,6 @@
     nixpkgs,
     nixpkgs-unstable,
     nixos-hardware,
-    av1-gtk4,
     home-manager,
     ...
   } @inputs:
@@ -132,7 +131,7 @@
         value = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit inputs hostPlatform pkgsUnstable nixos-hardware self prive sopsDir;
+            inherit inputs hostPlatform pkgsUnstable nixos-hardware self prive sopsDir av1-gtk4;
           };
           modules = baseModules
             ++ [ ./roles/${r}.nix ]
