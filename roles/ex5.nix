@@ -31,6 +31,7 @@
   mle = {
 
     apps = {
+      android-emul.enable = true;
       mle-cli.enable = true;
       codium.enable = true;
       ddcutil.enable = true;
