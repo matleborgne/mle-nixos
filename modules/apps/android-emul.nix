@@ -43,7 +43,7 @@
       android-tools   # adb
     ];
 
-    users.users.user.extraGroups = [ "kvm" ];
+    #users.users.user.extraGroups = [ "kvm" ];
      
   });
 }
