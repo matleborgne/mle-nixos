@@ -20,7 +20,7 @@ commits=$(git log --format='  %h %s' "$avant"..HEAD)
 # sops/ ne sont pas touchés. -c compare le contenu, pas les dates
 # Pas de flake.lock : celui de build est indépendant de GitHub
 sortie=$(rsync -acx --delete --out-format='%i %n' \
-  modules pkgs roles scripts prive base.nix flake.nix ../build/)
+  modules pkgs roles scripts prive repos base.nix flake.nix ../build/)
 
 # Codes de rsync : *deleting supprimé, >f+++ nouveau, >f modifié
 # Le reste (dossiers, dates, droits) n'est pas affiché
