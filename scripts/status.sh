@@ -95,7 +95,7 @@ if [ -d "$github/.git" ]; then
 
   # Fichiers modifiés dans build, que le prochain sync effacerait
   if [ "$local_" = "$distant" ]; then
-    modifies=$(for x in modules pkgs roles scripts prive base.nix flake.nix; do
+    modifies=$(for x in modules pkgs roles scripts prive repos base.nix flake.nix; do
         [ -e "$github/$x" ] || continue
         rsync -rcn --delete --out-format=%n "$github/$x" "$flake/" 2>/dev/null | grep -v '/$' || true
       done | sed 's/^deleting //')
