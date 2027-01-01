@@ -10,9 +10,10 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
-    av1-gtk4 = {
-      url = "github:matleborgne/av1-gtk4";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    repos = {
+      url = "path:./repos";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-unstable.follows = "nixpkgs-unstable";
     };
 
     home-manager = {
@@ -42,7 +43,6 @@
     nixpkgs-unstable,
     nixos-hardware,
     home-manager,
-    av1-gtk4,
     ...
   } @inputs:
 
@@ -96,7 +96,7 @@
         nixosModules.secrets
         home-manager.nixosModules.default
         inputs.sops-nix.nixosModules.sops
-        inputs.av1-gtk4.nixosModules.default
+        inputs.repos.nixosModules.default
         ./base.nix
 
         {
@@ -133,7 +133,7 @@
         value = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit inputs hostPlatform pkgsUnstable nixos-hardware self prive sopsDir av1-gtk4;
+            inherit inputs hostPlatform pkgsUnstable nixos-hardware self prive sopsDir;
           };
           modules = baseModules
             ++ [ ./roles/${r}.nix ]
