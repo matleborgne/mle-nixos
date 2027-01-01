@@ -30,7 +30,7 @@
 
     environment.systemPackages = with pkgs; [
       (python3.withPackages (ps: with ps; [
-        (builtins.getFlake "github:matleborgne/chainladder-python/6e55d08608973fd3c19269479deda82b4d7d14ed").packages.x86_64-linux.default
+        pkgs.mle.chainladder
       ]))
     ];
 
