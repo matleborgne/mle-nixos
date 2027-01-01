@@ -33,7 +33,7 @@
     # REV-PARSE : git rev-parse HEAD in flake directory
 
     environment.systemPackages = with pkgs; [
-      (builtins.getFlake "github:matleborgne/cockpit-podman/3e5b86026543c85059d04c99a9b7a7ddc9e07836").packages.x86_64-linux.default
+      pkgs.mle.cockpit-podman
     ];
       
   };
