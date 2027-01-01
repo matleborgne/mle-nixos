@@ -35,7 +35,7 @@
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     environment.systemPackages = with pkgs; [
-      (builtins.getFlake "github:matleborgne/Fluent-gtk-theme/bba52f563f6823a6fe095bab4b945e0306a67bf8").packages.x86_64-linux.default
+      pkgs.mle.fluent-gtk-theme
     ];
 
     #environment.systemPackages = with pkgs; [
