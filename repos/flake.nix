@@ -6,10 +6,10 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
-    av1-gtk4 = {
-      url = "github:matleborgne/av1-gtk4";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
+    #av1-gtk4 = {
+    #  url = "github:matleborgne/av1-gtk4";
+    #  inputs.nixpkgs.follows = "nixpkgs-unstable";
+    #};
 
     banquise = {
       url = "github:matleborgne/banquise";
