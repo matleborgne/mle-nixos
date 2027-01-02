@@ -34,7 +34,7 @@
     nixosModules.default = {
       # Dépôts qui fournissent un module NixOS
       imports = [
-        inputs.av1-gtk4.nixosModules.default
+        #inputs.av1-gtk4.nixosModules.default
         inputs.banquise.nixosModules.default
       ];
       nixpkgs.overlays = [ self.overlays.default ];
